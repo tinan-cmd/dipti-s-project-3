@@ -1,0 +1,408 @@
+<!doctype html>
+<html lang="bn">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>২০২৬-এর শেষ, তোমায় নিয়ে নতুন শুরু | মাহিয়া</title>
+  <style>
+    :root {
+      --bg1: #16071d;
+      --bg2: #2d0c33;
+      --accent: #ff4d8d;
+      --accent2: #ffb3c6;
+      --gold: #ffd166;
+      --card: rgba(255, 255, 255, 0.08);
+      --border: rgba(255, 255, 255, 0.16);
+      --text: #fff5f8;
+      --muted: #f2c6d4;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      color: var(--text);
+      background: radial-gradient(circle at top, #4a144f 0%, var(--bg2) 40%, var(--bg1) 100%);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    .floating {
+      position: fixed;
+      bottom: -40px;
+      pointer-events: none;
+      opacity: 0.7;
+      animation: rise linear forwards;
+      z-index: 1;
+    }
+    @keyframes rise {
+      to { transform: translateY(-115vh) rotate(25deg); opacity: 0; }
+    }
+
+    #intro {
+      position: fixed;
+      inset: 0;
+      background: radial-gradient(circle at center, #3b0f42, #120518 75%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 24px;
+      z-index: 100;
+      transition: opacity 0.8s ease, visibility 0.8s ease;
+    }
+    #intro.hide {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+    .pulse-heart {
+      font-size: 64px;
+      animation: beat 1.2s infinite;
+      margin-bottom: 12px;
+    }
+    @keyframes beat {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.18); }
+    }
+    #intro h1 {
+      font-size: clamp(26px, 5vw, 42px);
+      margin: 8px 0;
+      background: linear-gradient(90deg, var(--accent2), var(--gold));
+      -webkit-background-clip: text;
+      color: transparent;
+    }
+    #intro p {
+      color: var(--muted);
+      max-width: 480px;
+      line-height: 1.7;
+      margin: 8px 0 26px;
+    }
+
+    .btn {
+      border: 0;
+      border-radius: 999px;
+      padding: 13px 26px;
+      font-size: 16px;
+      font-weight: 700;
+      color: #fff;
+      background: linear-gradient(135deg, var(--accent), #c9184a);
+      cursor: pointer;
+      box-shadow: 0 10px 28px rgba(255, 77, 141, 0.35);
+      transition: transform 0.15s ease;
+    }
+    .btn:active { transform: scale(0.96); }
+
+    .container {
+      width: min(980px, 92vw);
+      margin: 0 auto;
+      padding: 40px 0 80px;
+      position: relative;
+      z-index: 2;
+    }
+
+    header {
+      text-align: center;
+      padding: 24px 0 36px;
+    }
+    header .badge {
+      display: inline-block;
+      padding: 6px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--gold);
+      font-size: 13px;
+      margin-bottom: 14px;
+    }
+    header h1 {
+      margin: 0 0 10px;
+      font-size: clamp(28px, 5vw, 46px);
+      line-height: 1.25;
+    }
+    header p {
+      color: var(--muted);
+      margin: 0;
+      font-size: 16px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      backdrop-filter: blur(12px);
+      border-radius: 22px;
+      padding: 26px;
+      margin-bottom: 24px;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.25);
+    }
+
+    .section-title {
+      margin: 0 0 14px;
+      font-size: 22px;
+      color: var(--gold);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .countdown {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      text-align: center;
+    }
+    .time-box {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 16px 8px;
+    }
+    .time-box .num {
+      font-size: clamp(24px, 4vw, 38px);
+      font-weight: 800;
+      color: var(--accent2);
+    }
+    .time-box .label {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+
+    #letter-text {
+      font-size: 17px;
+      line-height: 1.9;
+      white-space: pre-line;
+      min-height: 140px;
+      color: #ffeef4;
+    }
+
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 18px;
+    }
+    .memory {
+      background: rgba(0, 0, 0, 0.28);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+    .memory img, .memory video {
+      width: 100%;
+      height: 240px;
+      object-fit: cover;
+      display: block;
+      background: #120518;
+    }
+    .memory-body {
+      padding: 14px 16px 16px;
+    }
+    .memory-date {
+      font-size: 12px;
+      color: var(--gold);
+      margin-bottom: 6px;
+    }
+    .memory-title {
+      font-size: 17px;
+      font-weight: 700;
+      margin: 0 0 6px;
+    }
+    .memory-caption {
+      font-size: 14px;
+      color: var(--muted);
+      line-height: 1.6;
+      margin: 0;
+    }
+
+    .note-box { text-align: center; }
+    #note-output {
+      font-size: 19px;
+      min-height: 54px;
+      margin: 10px 0 20px;
+      color: #fff;
+      line-height: 1.6;
+    }
+
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 14px;
+      margin-top: 32px;
+    }
+
+    @media (max-width: 560px) {
+      .countdown { grid-template-columns: repeat(2, 1fr); }
+    }
+  </style>
+</head>
+<body>
+
+  <div id="intro">
+    <div class="pulse-heart">❤️</div>
+    <h1>হ্যালো আমার পাখি</h1>
+    <p>২০২৬ শেষ হতে আর মাত্র কয়েকটা দিন... তাই আমাদের সুন্দর কিছু স্মৃতি আর ভালোবাসা নিয়ে ছোট্ট একটা সারপ্রাইজ বানালাম।</p>
+    <button class="btn" id="open-btn">পাখি, এখানে ক্লিক করো ✨</button>
+  </div>
+
+  <div class="container">
+    <header>
+      <div class="badge">২০২৬-এর শেষ • ২০২৭-এর নতুন শুরু</div>
+      <h1>আমার পাখি, শুধু তোমার জন্য</h1>
+      <p>— তোমার তিনানের পক্ষ থেকে ছোট্ট একটা ভালোবাসার উপহার 💖</p>
+    </header>
+
+    <section class="card">
+      <h2 class="section-title">🎆 নতুন বছর ২০২৭-এ পা রাখতে বাকি</h2>
+      <div class="countdown" id="countdown">
+        <div class="time-box"><div class="num" id="d">00</div><div class="label">দিন</div></div>
+        <div class="time-box"><div class="num" id="h">00</div><div class="label">ঘণ্টা</div></div>
+        <div class="time-box"><div class="num" id="m">00</div><div class="label">মিনিট</div></div>
+        <div class="time-box"><div class="num" id="s">00</div><div class="label">সেকেন্ড</div></div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2 class="section-title">💌 তোমার জন্য একটা চিঠি</h2>
+      <div id="letter-text"></div>
+    </section>
+
+    <section class="card">
+      <h2 class="section-title">📸 আমাদের ২০২৬-এর স্মৃতিগুলো</h2>
+      <div class="gallery" id="gallery"></div>
+    </section>
+
+    <section class="card note-box">
+      <h2 class="section-title" style="justify-content:center;">✨ যখনই মন খারাপ হবে, ক্লিক করো</h2>
+      <div id="note-output">আমার জীবনের সবচেয়ে সুন্দর উপহার ছিলে তুমি।</div>
+      <button class="btn" id="next-note-btn">আরেকটা লাইন দেখো 💖</button>
+    </section>
+
+    <footer>
+      সারা জীবন তোমার হাত ধরেই চলতে চাই — <strong>তিনান</strong> ❤️ <strong>মাহিয়া</strong>
+    </footer>
+  </div>
+
+  <script>
+    const LETTER_TEXT = `প্রিয় পাখি,
+
+২০২৬ সালটা কীভাবে যেন কেটে গেল! কত হাসি, কত খুনসুটি, কত দূরত্ব আর অপেক্ষা—তবুও প্রতিটা দিন তোমার সাথে থাকার অনুভূতিটাই ছিল আমার সবচেয়ে বড় শক্তি।
+
+নতুন বছর ২০২৭-এ আমি শুধু একটাই জিনিস চাই—তোমার হাসিটা যেন সারাজীবন এমনই থাকে, আর আমরা যেন আরও অনেক সুন্দর স্মৃতি একসাথে গড়তে পারি।
+
+অনেক ভালোবাসা,
+তোমার তিনান ❤️`;
+
+    const MEMORIES = [
+      {
+        type: "image",
+        file: "photos/pic1.png",
+        date: "October 2026",
+        title: "Our First Anniversary",
+        caption: "এই ছবিটার দিকে তাকালেই মনটা ভালো হয়ে যায়।"
+      },
+      {
+        type: "video",
+        file: "videos/video1.mp4",
+        date: "September 2026",
+        title: "আমার পাখির হাসি",
+        caption: "যতবার এই ভিডিওটা দেখি, ততবার নতুন করে প্রেমে পড়ি।"
+      },
+      {
+        type: "image",
+        file: "photos/pic2.jpeg",
+        date: "ডিসেম্বর ২০২৬",
+        title: "বছরের শেষ সুন্দর স্মৃতি",
+        caption: "২০২৬ শেষ হচ্ছে, কিন্তু আমাদের গল্পটা কেবল শুরু।"
+      }
+    ];
+
+    const LOVE_NOTES = [
+      "দূরত্ব যতই হোক, আমার সবটা জুড়ে শুধু তুমিই আছো, পাখি।",
+      "তোমার হাসিটাই আমার সব ক্লান্তি ভুলিয়ে দেয়।",
+      "২০২৬-এ আমার সবচেয়ে বড় পাওয়া ছিলে তুমি।",
+      "২০২৭-এও আমি ঠিক এভাবেই তোমাকে ভালোবেসে যাবো।",
+      "তুমি শুধু আমার বউ না, আমার সবচেয়ে ভালো বন্ধুও।"
+    ];
+
+    document.getElementById("open-btn").addEventListener("click", () => {
+      document.getElementById("intro").classList.add("hide");
+      typeLetter();
+      spawnBurst();
+    });
+
+    function typeLetter() {
+      const el = document.getElementById("letter-text");
+      el.textContent = "";
+      let i = 0;
+      const timer = setInterval(() => {
+        el.textContent += LETTER_TEXT[i] || "";
+        i++;
+        if (i >= LETTER_TEXT.length) clearInterval(timer);
+      }, 28);
+    }
+
+    const galleryEl = document.getElementById("gallery");
+    MEMORIES.forEach(item => {
+      const card = document.createElement("div");
+      card.className = "memory";
+      const mediaHTML = item.type === "video"
+        ? `<video src="${item.file}" controls playsinline preload="metadata"></video>`
+        : `<img src="${item.file}" alt="${item.title}" />`;
+
+      card.innerHTML = `
+        ${mediaHTML}
+        <div class="memory-body">
+          <div class="memory-date">${item.date}</div>
+          <h3 class="memory-title">${item.title}</h3>
+          <p class="memory-caption">${item.caption}</p>
+        </div>
+      `;
+      galleryEl.appendChild(card);
+    });
+
+    let noteIndex = 0;
+    document.getElementById("next-note-btn").addEventListener("click", () => {
+      noteIndex = (noteIndex + 1) % LOVE_NOTES.length;
+      document.getElementById("note-output").textContent = LOVE_NOTES[noteIndex];
+      spawnFloat();
+    });
+
+    function updateCountdown() {
+      const target = new Date("2027-01-01T00:00:00+06:00").getTime();
+      const now = Date.now();
+      const diff = Math.max(0, target - now);
+
+      const d = Math.floor(diff / (1000 * 60 * 60 * 24));
+      const h = Math.floor((diff / (1000 * 60 * 60)) % 24);
+      const m = Math.floor((diff / (1000 * 60)) % 60);
+      const s = Math.floor((diff / 1000) % 60);
+
+      document.getElementById("d").textContent = String(d).padStart(2, "0");
+      document.getElementById("h").textContent = String(h).padStart(2, "0");
+      document.getElementById("m").textContent = String(m).padStart(2, "0");
+      document.getElementById("s").textContent = String(s).padStart(2, "0");
+    }
+    updateCountdown();
+    setInterval(updateCountdown, 1000);
+
+    function spawnFloat() {
+      const el = document.createElement("div");
+      el.className = "floating";
+      const icons = ["❤️", "💖", "✨", "🎆", "💕"];
+      el.textContent = icons[Math.floor(Math.random() * icons.length)];
+      el.style.left = Math.random() * 96 + "vw";
+      el.style.fontSize = (16 + Math.random() * 18) + "px";
+      el.style.animationDuration = (4 + Math.random() * 3) + "s";
+      document.body.appendChild(el);
+      setTimeout(() => el.remove(), 7500);
+    }
+    function spawnBurst() {
+      for (let i = 0; i < 12; i++) setTimeout(spawnFloat, i * 120);
+    }
+    setInterval(spawnFloat, 1100);
+  </script>
+</body>
+</html>
